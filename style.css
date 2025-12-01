@@ -1,46 +1,224 @@
-/* General Styles */
+/* THEME COLORS */
+:root {
+    --primary-color: #FF0000;   /* Red */
+    --secondary-color: #FFD700; /* Yellow */
+    --text-color: #000000;      /* Black */
+    --background-color: #FFFFFF; /* White */
+}
+
+/* GLOBAL */
 body {
-  font-family: 'Segoe UI', sans-serif;
-  color: white;
-  margin: 0;
-  padding: 0;
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    scroll-behavior: smooth;
 }
 
-/* Header */
-header {
-  background-color: #1e3e6d;
-  color: white;
-}
-header img {
-  border-radius: 50%; /* Optional: Makes the logo round */
-  max-height: 40px;
-  margin-right: 10px;
+/* NAVBAR */
+.navbar {
+    background: var(--background-color);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
 }
 
-/* Hero Section */
+.navbar .nav-link {
+    color: var(--text-color);
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.navbar .nav-link:hover {
+    color: var(--primary-color);
+}
+
+/* HERO */
 .hero {
-  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
-    url('https://images.unsplash.com/photo-1556761175-4b46a572b786') center/cover no-repeat;
-  height: 90vh;
-  display: flex;
-  align-items: center;
-  color: white;
-  text-align: center;
+    background: var(--background-color);
+    color: var(--text-color);
+    padding: 120px 0;
+    text-align: center;
 }
 
-.hero h2 {
-  font-size: 3rem;
-  font-weight: bold;
+.hero h1 {
+    color: var(--primary-color);
 }
 
-/* Services */
-.service i {
-  font-size: 3rem;
-  margin-bottom: 15px;
-  color: #007bff;
+.hero p {
+    color: var(--text-color);
+}
+
+/* SERVICE CARDS */
+.service-card {
+    background-color: var(--background-color);
+    border-radius: 8px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.service-card i {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+/* BUTTONS */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--background-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+/* CALL TO ACTION */
+section.text-center.bg-primary {
+    background-color: var(--primary-color) !important;
+    color: var(--background-color);
 }
 
 /* Footer */
-footer {
-  background-color: #1e3e6d;
+.footer {
+  background: rgba(0, 0, 0, 0.5); /* 50% transparent black */
+  color: #ffffff;
+  padding: 50px 0;
+}
+
+.footer-text {
+  color: #ffffff;
+  line-height: 1.8;
+}
+
+.footer-heading {
+  color: #ffffff;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: #ffffff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  color: #FFD700;  /* Yellow hover */
+}
+
+.social-icons a {
+  font-size: 20px;
+  margin-right: 12px;
+  color: #ffffff;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #FFD700;  /* Yellow hover */
+}
+
+/* BLOGS */
+
+.blog-card {
+    border-radius: 10px;
+    background: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+.blog-card img {
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.clients-slider-section {
+  background: #fff;
+}
+
+/* Slider container */
+.logo-slider {
+  height: 120px;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+/* Infinite scrolling track */
+.logo-slide-track {
+  display: flex;
+  animation: scroll-left 35s linear infinite;
+  width: calc(250px * 13); /* number of slides * width */
+}
+
+/* Individual slide container */
+.slide {
+  width: 250px;
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Logos show in ORIGINAL COLOR */
+.slide img {
+  width: 180px;
+  opacity: 0.9;
+  transition: 0.3s ease-in-out;
+}
+
+/* Hover effect only */
+.slide img:hover {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+/* Animation */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-250px * 6));
+  }
+}
+
+
+
+/* LINKS */
+a {
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+/* RESPONSIVE HERO */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
 }

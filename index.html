@@ -1,114 +1,517 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Brainwaystech LLP - Digital Marketing</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrainwaysTech LLP - Home</title>
 
-  <!-- Bootstrap 4 CSS -->
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"/>
-
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css">
+  <script>
+async function loadBlogs() {
+    const res = await fetch('/api/getBlogs');
+    const data = await res.json();
 
- <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ERHLVF3TRE"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+    const container = document.getElementById('blog-container');
 
-  gtag('config', 'G-ERHLVF3TRE');
+    if (!data.success || data.blogs.length === 0) {
+        container.innerHTML = "<p class='text-center text-muted'>No blogs found.</p>";
+        return;
+    }
+
+    let html = "";
+    data.blogs.slice(0, 3).forEach(blog => {
+        html += `
+            <div class="col-md-4">
+                <div class="blog-card shadow-sm p-3 h-100">
+                    <img src="${blog.thumbnail}" class="img-fluid rounded mb-3" alt="Blog Thumbnail">
+
+                    <h5 class="fw-bold">${blog.title}</h5>
+                    <p class="text-muted">${blog.excerpt.substring(0, 120)}...</p>
+
+                    <a href="blog-details.html?id=${blog.id}" class="btn btn-secondary btn-sm">
+                        Read More
+                    </a>
+                </div>
+            </div>
+        `;
+    });
+
+    container.innerHTML = html;
+}
+
+loadBlogs();
 </script>
+
 </head>
 <body>
 
-  <!-- Header -->
-  <header class="py-3">
-    <div class="container d-flex justify-content-between align-items-center">
-     <div class="d-flex align-items-center">
-      <img src="images/logo.png" alt="Logo" height="40" class="mr-2" style="margin-right: 10px;">
-      <h4 class="mb-0">Brainwaystech LLP</h4>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">
+      <img src="assets/logo.jpeg" height="60" class="me-2"> BRAINWAYSTECH LLP
+    </a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div id="navMenu" class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link px-3" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link px-3" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link px-3" href="services.html">Services</a></li>
+        <!--<li class="nav-item"><a class="nav-link px-3" href="blogs.html">Blogs</a></li>-->
+        <li class="nav-item"><a class="nav-link px-3 btn btn-primary text-white" href="contact.html">Contact</a></li>
+      </ul>
     </div>
-      <nav>
-        <ul class="nav">
-          <li class="nav-item"><a href="#services" class="nav-link text-white">Services</a></li>
-          <li class="nav-item"><a href="#clients" class="nav-link text-white">Clients</a></li>
-          <li class="nav-item"><a href="#contact" class="nav-link text-white">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  </div>
+</nav>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    
-    <div class="container text-center">
-      <h2 class="display-4">We Drive Digital Growth</h2>
-      <p class="lead">Results-driven digital marketing solutions for your business.</p>
-      <a href="#" class="btn btn-warning btn-lg mt-3">Get Free Strategy Call</a>
-    </div>
-  </section>
+<!-- HERO SECTION -->
+<section class="hero text-center">
+  <div class="container">
+    <h1 style="padding-top: 60px;">Empowering Your Digital Presence</h1>
+    <p class="lead mt-3 mb-4">Brainwaystech LLP is your one-stop destination for innovative digital solutions.</p>
+    <a href="services.html" class="btn btn-primary btn-lg px-4">Explore Services</a>
+  </div>
+</section>
+<hr>
 
-  <!-- Services -->
-  <section id="services" class="py-5">
-    <div class="container">
-      <h2 class="text-center mb-5">Our Digital Marketing Services</h2>
-      <div class="row text-center">
-        <div class="col-md-4 mb-4">
-          <div class="service">
-            <i class="fas fa-search-dollar"></i>
-            <h5 class="mt-3">SEO Optimization</h5>
-            <p>Rank higher on Google and get discovered organically.</p>
-          </div>
+<!-- ABOUT SECTION -->
+<section class="py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <h2 class="fw-bold">Who We Are</h2>
+        <p>BrainwaysTech LLP is a forward-thinking IT solutions company committed to delivering innovative, reliable, and smart digital solutions to businesses worldwide.</p>
+        <h5 class="mt-4">Our Mission</h5>
+        <p>To empower businesses with intelligent technology solutions that drive growth, efficiency, and innovation.</p>
+        <h5 class="mt-3">Our Vision</h5>
+        <p>To be a global leader in AI-driven IT solutions, transforming the digital landscape responsibly and ethically.</p>
+      </div>
+      <div class="col-md-6 text-center">
+        <img src="assets/about section.jpg" alt="About Us" class="img-fluid rounded shadow-sm">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORE SERVICES -->
+<section class="bg-light py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Our Core Services</h2>
+      <p class="text-muted">Delivering high-quality IT solutions tailored to meet the needs of businesses of all sizes.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="service-card">
+          <i class="bi bi-code-slash display-4"></i>
+          <h4 class="mt-3">Web & App Development</h4>
+          <p>We design responsive websites and mobile apps with clean and modern technology for optimum performance.</p>
         </div>
-        <div class="col-md-4 mb-4">
-          <div class="service">
-            <i class="fab fa-facebook-square"></i>
-            <h5 class="mt-3">Social Media Marketing</h5>
-            <p>Grow your brand on Instagram, Facebook & LinkedIn.</p>
-          </div>
+      </div>
+      <div class="col-md-4">
+        <div class="service-card">
+          <i class="bi bi-megaphone-fill display-4"></i>
+          <h4 class="mt-3">Digital Marketing</h4>
+          <p>Boost your brand visibility and generate leads through SEO, PPC, social media, and content marketing.</p>
         </div>
-        <div class="col-md-4 mb-4">
-          <div class="service">
-            <i class="fas fa-bullseye"></i>
-            <h5 class="mt-3">Paid Ad Campaigns</h5>
-            <p>Run Google Ads, Meta Ads & generate high-converting leads.</p>
-          </div>
+      </div>
+      <div class="col-md-4">
+        <div class="service-card">
+          <i class="bi bi-film display-4"></i>
+          <h4 class="mt-3">Video Editing</h4>
+          <p>Professional social media video editing to turn your clips into engaging Reels, Shorts, and Stories.</p>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Clients -->
-  <section id="clients" class="bg-light py-5">
-    <div class="container text-center">
-      <h2>Our Clients</h2>
-      <p class="mt-3">We’ve helped startups, SMEs, and large enterprises grow digitally.</p>
+<!-- WHY CHOOSE US -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Why Choose BrainwaysTech?</h2>
+      <p class="text-muted">We combine technology expertise with ethical principles to deliver exceptional results.</p>
     </div>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact" class="py-5">
-    <div class="container text-center">
-      <h2>Get In Touch</h2>
-      <p class="mb-2">📧 Email: info@brainwaystechllp.com</p>
-      <p>📞 Call: +91-7667924881</p>
-      <a href="https://wa.me/917667924881" class="btn btn-success mt-3">
-        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
-      </a>
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <h5 class="mb-3"><i class="bi bi-lightbulb-fill text-primary me-2"></i> Innovative Solutions</h5>
+        <p>Our team constantly innovates to deliver creative, customized, and high-impact technology solutions that exceed client expectations.</p>
+        <h5 class="mb-3"><i class="bi bi-graph-up text-primary me-2"></i> Business Growth</h5>
+        <p>We focus on strategies that enhance efficiency, increase ROI, and help your business grow sustainably.</p>
+        <h5 class="mb-3"><i class="bi bi-shield-check text-primary me-2"></i> Reliable & Secure</h5>
+        <p>Our systems are built with security, scalability, and reliability in mind to ensure uninterrupted business operations.</p>
+      </div>
+      <div class="col-md-6 text-center">
+        <img src="assets/why us section.jpg" alt="Why Choose Us" class="img-fluid rounded shadow-sm">
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Footer -->
-  <footer class="text-center text-white py-3">
+<!-- 4 steps to Project Development -->
+
+<section class="py-5 bg-light">
     <div class="container">
-      <p>&copy; 2025 Brainwaystech LLP. All rights reserved.</p>
+
+        <h2 class="text-center mb-5 fw-bold">
+            4 Steps to <span style="color: red;">Project Development</span>
+        </h2>
+
+        <div class="row g-4">
+
+            <!-- Step 1 -->
+            <div class="col-md-6">
+                <div class="dev-step-card p-4 shadow-sm" style="border-left: red solid 5px; border-radius: 8px;">
+                    <div class="step-number"></div>
+                    <h5 class="fw-bold mt-3">Planning and Requirement Analysis</h5>
+                    <p>
+                        We gather detailed requirements, define the project scope,
+                        conduct feasibility studies, and align all stakeholders
+                        to ensure a clear and unified vision.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="col-md-6">
+                <div class="dev-step-card p-4 shadow-sm" style="border-left: red solid 5px; border-radius: 8px;">
+                    <div class="step-number"></div>
+                    <h5 class="fw-bold mt-3">Design and Prototyping</h5>
+                    <p>
+                        We design robust architectures, build interactive prototypes,
+                        and collect feedback to make refinements and ensure optimal performance.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="col-md-6">
+                <div class="dev-step-card p-4 shadow-sm" style="border-left: red solid 5px; border-radius: 8px;">
+                    <div class="step-number"></div>
+                    <h5 class="fw-bold mt-3">Development and Testing</h5>
+                    <p>
+                        Using iterative coding and full-cycle testing,
+                        we ensure seamless development and superior functionality.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="col-md-6">
+                <div class="dev-step-card p-4 shadow-sm" style="border-left: red solid 5px; border-radius: 8px;">
+                    <div class="step-number"></div>
+                    <h5 class="fw-bold mt-3">Deployment and Support</h5>
+                    <p>
+                        After deployment, we provide ongoing support, updates,
+                        and maintenance to guarantee continuous improvement.
+                    </p>
+                </div>
+            </div>
+        </div>
     </div>
-  </footer>
+</section>
+
+<!-- Our Values & Skills -->
+
+<section class="py-5 values-section">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <!-- Left Column -->
+            <div class="col-md-6 mb-4">
+                <h6 class="text-dark fw-bold">— Our Values</h6>
+
+                <h2 class="fw-bold">
+                    Integrity at <span style="color: red;">Our Core</span>,<br>
+                    Innovation in <span class="text-secondary">Our Spirit</span>
+                </h2>
+
+                <p class="mt-3 text-muted">
+                    Our expertise spans multiple domains, enabling businesses to grow
+                    with cutting-edge technologies including Web Development,
+                    Mobile Applications, E-Commerce solutions, and UI/UX strategy.
+                </p>
+
+                <div class="mt-4">
+                    <h6 style="color: red;">Innovation and Excellence</h6>
+                    <p class="text-muted">Leading the future with advanced digital solutions.</p>
+
+                    <h6 style="color: red;">Integrity and Transparency</h6>
+                    <p class="text-muted">Building trust, fostering relationships, and ensuring accountability.</p>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="col-md-6">
+                <div class="skills-card p-4 shadow-sm">
+
+                    <div class="mb-3">
+                        <label class="skill-label">Web & App Development</label>
+                        <div class="progress">
+                            <div class="progress-bar bg-primary" style="width: 95%;">95%</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="skill-label">Digital Marketing</label>
+                        <div class="progress">
+                            <div class="progress-bar bg-primary" style="width: 98%;">98%</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="skill-label">Socialmedia Video Editing</label>
+                        <div class="progress">
+                            <div class="progress-bar bg-primary" style="width: 92%;">92%</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Blogs -->
+<!--
+<section class="py-5 bg-light" id="latest-blogs">
+    <div class="container">
+
+        <h2 class="text-center fw-bold mb-5">
+            Latest <span style="color: red;">Blogs</span>
+        </h2>
+
+        <div class="row g-4" id="blog-container">
+             Blogs will load dynamically via JS --> <!--
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="blog.html" class="btn btn-danger px-4 py-2">View All Blogs</a>
+        </div>
+
+    </div>
+</section> 
+-->
+
+<!-- TESTIMONIALS -->
+<section class="bg-light py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">What Our Clients Say</h2>
+      <p class="text-muted">We take pride in delivering top-notch solutions that delight our clients.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="p-4 bg-white rounded shadow-sm">
+          <p>"BrainwaysTech transformed our business operations with their innovative automation solutions. Highly recommended!"</p>
+          <h6 class="mt-3 fw-bold">- John Doe, CEO</h6>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4 bg-white rounded shadow-sm">
+          <p>"The team delivered a responsive website and handled our digital marketing flawlessly. Our leads have doubled!"</p>
+          <h6 class="mt-3 fw-bold">- Jane Smith, Marketing Head</h6>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4 bg-white rounded shadow-sm">
+          <p>"Excellent AI tools and automation. BrainwaysTech's solutions save us hours of manual work every day."</p>
+          <h6 class="mt-3 fw-bold">- Michael Lee, Operations Manager</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENT LOGO SLIDER -->
+<section class="clients-slider-section py-5">
+  <div class="container text-center">
+
+    <h2 class="fw-bold mb-4" style="color: var(--primary-color);">
+      Trusted by <span style="color: var(--secondary-color);">100+ Clients</span>
+    </h2>
+
+    <p class="text-muted mb-4">
+      We collaborate with ambitious brands across the globe, delivering innovative and reliable solutions.
+    </p>
+
+    <div class="logo-slider">
+      <div class="logo-slide-track">
+
+        <!-- Repeat client logos here -->
+        <div class="slide"><img src="assets/barbera.png" alt="Client 1"></div>
+        <div class="slide"><img src="assets/deepsouth.png" alt="Client 2"></div>
+        <div class="slide"><img src="assets/finnova.png" alt="Client 3"></div>
+        <div class="slide"><img src="assets/leaderbridge.png" alt="Client 4"></div>
+        <div class="slide"><img src="assets/medmagnet.png" alt="Client 5"></div>
+        <div class="slide"><img src="assets/ocxee.png" alt="Client 6"></div>
+
+        <!-- duplicate logos for smooth infinite loop -->
+        <div class="slide"><img src="assets/pinacle tangible.png" alt="Client 7"></div>
+        <div class="slide"><img src="assets/ayngaran castle.png" alt="Client 8"></div>
+        <div class="slide"><img src="assets/rookiezz solutions.png" alt="Client 9"></div>
+        <div class="slide"><img src="assets/Tweetfox.png" alt="Client 10"></div>
+        <div class="slide"><img src="assets/ur leisure home.png" alt="Client 11"></div>
+        <div class="slide"><img src="assets/influencetoimpact.png" alt="Client 12"></div>
+        <div class="slide"><img src="assets/deesparkle.png" alt="Client 13"></div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CONTACT SECTION -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Get In Touch</h2>
+      <p class="text-muted">Reach out to us for queries, support, or business inquiries.</p>
+    </div>
+    <div class="row g-4">
+      <!-- Contact Form -->
+      <div class="col-md-6">
+  <form id="contactForm">
+    <div class="mb-3">
+      <label for="name" class="form-label">Name</label>
+      <input type="text" class="form-control" id="name" placeholder="Your Name" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input type="email" class="form-control" id="email" placeholder="Your Email" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="message" class="form-label">Message</label>
+      <textarea class="form-control" id="message" rows="5" placeholder="Your Message" required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Send Message</button>
+
+    <p id="formMessage" class="mt-3 fw-bold"></p>
+  </form>
+</div>
+
+
+      <!-- Contact Details -->
+      <div class="col-md-6">
+        <h5 style="color: red;">Contact Details</h5>
+        <p><i class="bi bi-geo-alt-fill me-2"></i>216-B,Salem main Road, Newpet, Krishnagiri, Tamilnadu, India - 635001.</p>
+        <p><i class="bi bi-telephone-fill me-2"></i>+91 12345 67890</p>
+        <p><i class="bi bi-envelope-fill me-2"></i>info@brainwaystechllp.com</p>
+        <p><i class="bi bi-globe me-2"></i>www.brainwaystechllp.com</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="text-center py-5" style="background-color: #ffffff;">
+  <div class="container">
+    <h3 class="fw-bold text-dark">Ready to Elevate Your Business?</h3>
+    <p class="text-muted">Contact us today and discover how BrainwaysTech can transform your operations with smart technology solutions.</p>
+    <a href="contact.html" class="btn btn-primary btn-lg px-4 mt-3">Get in Touch</a>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer py-5">
+  <div class="container">
+    <div class="row" style="align-items: center;text-align: center;">
+      
+      <!-- Logo + About -->
+      <div class="col-md-4 mb-3">
+        <img src="assets/logo-white.png" alt="Logo" height="80" class="mb-3">
+        <p class="footer-text" style="font-size: small;"><span style="color: yellow;">Brainwaystech LLP</span> is your one-stop destination for innovative digital solutions. With our expertise and dedication, we offer a range of services designed to elevate your online presence and drive success.</p>
+
+        <div class="social-icons mt-3">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-twitter"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-4 mb-3">
+        <h5 class="footer-heading" style="margin-top: 40px;">Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="#">Blogs</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Important Links -->
+      <div class="col-md-4 mb-3">
+        <h5 class="footer-heading" style="margin-top: 40px;">Important Links</h5>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Disclaimer</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+      <p class="footer-text">Contact Us: info@brainwaystechllp.com | Phone: +91 7667924881 | +91 9361061592</p>
+      <p class="footer-text small">&copy; 2025 BRAINWAYSTECH LLP. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const data = {
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        message: document.getElementById("message").value.trim(),
+    };
+
+    const res = await fetch("/api/sendMail", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+
+    const result = await res.json();
+    const msgElem = document.getElementById("formMessage");
+
+    msgElem.innerText = result.message;
+
+    if (result.success) {
+        msgElem.style.color = "green";
+        document.getElementById("contactForm").reset();
+    } else {
+        msgElem.style.color = "red";
+    }
+});
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
