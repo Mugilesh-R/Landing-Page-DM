@@ -46,6 +46,118 @@ body {
     color: var(--text-color);
 }
 
+/* ------------------------------------
+   HERO SECTION
+------------------------------------ */
+.hero-section {
+  padding: 120px 0 80px;
+}
+
+/* ------------------------------------
+   ABOUT SECTION
+------------------------------------ */
+.about-section img {
+  border-radius: 12px;
+  box-shadow: 0px 4px 20px rgba(0,0,0,0.12);
+}
+
+/* Tech Stack Section */
+.techstack-section {
+  padding: 80px 0;
+  background: #ffffff;
+}
+
+.tech-title {
+  text-align: center;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #111;
+}
+
+.tech-title span {
+  color: #ff4d4d; /* primary red */
+}
+
+.tech-subtext {
+  text-align: center;
+  color: #444;
+  margin-top: 10px;
+  font-size: 1.1rem;
+}
+
+.tech-card {
+  background: #f8f8f8;
+  padding: 25px 10px;
+  border-radius: 12px;
+  text-align: center;
+  transition: 0.3s;
+  border: 1px solid transparent;
+}
+
+.tech-card:hover {
+  background: #fff3cd; /* light yellow */
+  border-color: #ffca28; /* yellow border */
+  transform: translateY(-5px);
+  box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+}
+
+.tech-card img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.tech-card p {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #222;
+}
+
+/* Testimonial Scroller */
+.testimonial-section {
+  background: #ffffff;
+}
+
+.testimonial-scroller {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.testimonial-track {
+  display: flex;
+  gap: 25px;
+  animation: scrollTestimonials 25s linear infinite;
+}
+
+.testimonial-item {
+  min-width: 350px;
+  background: #fff3cd; /* light yellow */
+  border-left: 5px solid #ff4d4d; /* red */
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.testimonial-item p {
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.testimonial-item h6 {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #ff4d4d;
+}
+
+/* Scroll Animation */
+@keyframes scrollTestimonials {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+
 /* SERVICE CARDS */
 .service-card {
     background-color: var(--background-color);
@@ -84,6 +196,70 @@ section.text-center.bg-primary {
     background-color: var(--primary-color) !important;
     color: var(--background-color);
 }
+
+/* Passion Section */
+
+/* Passion Section */
+.passion-section {
+  background: rgba(20, 20, 20, 0.7);
+  padding: 80px 0;
+  border-radius: 20px;
+  margin: 60px auto;
+  width: 95%;
+}
+
+.passion-title {
+  text-align: center;
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: #f1f1f1;
+}
+
+.passion-title span {
+  color: #ff4d4d; /* primary red */
+}
+
+.passion-subtext {
+  text-align: center;
+  color: #ddd;
+  font-size: 1.1rem;
+  margin-top: 10px;
+}
+
+.passion-card {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 30px;
+  border-radius: 15px;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.3s ease;
+}
+
+.passion-card:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-5px);
+}
+
+.passion-card h4 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.passion-card p {
+  color: #cfcfcf;
+  font-size: 0.95rem;
+}
+
+.passion-icon {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 5px rgba(255, 200, 0, 0.4));
+}
+
 
 /* Footer */
 .footer {
@@ -194,6 +370,31 @@ section.text-center.bg-primary {
   opacity: 1;
   transform: scale(1.08);
 }
+
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 25px;
+    right: 25px;
+    background-color: #25D366;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 32px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.3);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0px 6px 20px rgba(0,0,0,0.4);
+}
+
 
 /* Animation */
 @keyframes scroll-left {
