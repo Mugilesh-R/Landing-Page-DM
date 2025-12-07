@@ -60,26 +60,42 @@
     <div class="row g-4">
       <!-- Contact Form -->
       <div class="col-md-6">
-  <form id="contactForm">
-    <div class="mb-3">
-      <label for="name" class="form-label">Name</label>
-      <input type="text" class="form-control" id="name" placeholder="Your Name" required>
-    </div>
+  <form id="contactForm"
+      action="https://docs.google.com/forms/d/1mIs-zt7hH5tYja_6VdR4WoqV8o9z-a67ksKEImfhxrQ/formResponse"
+      method="POST"
+      target="hidden_iframe"
+      onsubmit="submitted=true;"> 
+    
+  <div class="mb-3">
+    <label class="form-label">Name</label>
+    <input name="entry.232600617" class="form-control" required>
+  </div>
 
-    <div class="mb-3">
-      <label for="email" class="form-label">Email</label>
-      <input type="email" class="form-control" id="email" placeholder="Your Email" required>
-    </div>
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input type="email" name="entry.421013603" class="form-control" required>
+  </div>
 
-    <div class="mb-3">
-      <label for="message" class="form-label">Message</label>
-      <textarea class="form-control" id="message" rows="5" placeholder="Your Message" required></textarea>
-    </div>
+  <div class="mb-3">
+    <label class="form-label">Mobile Number</label>
+    <input type="number" name="entry.1926985828" class="form-control" required>
+  </div>
 
-    <button type="submit" class="btn btn-primary">Send Message</button>
+  <div class="mb-3">
+    <label class="form-label">Message</label>
+    <textarea name="entry.976283220" class="form-control" rows="5" required></textarea>
+  </div>
 
-    <p id="formMessage" class="mt-3 fw-bold"></p>
-  </form>
+  <button class="btn btn-primary">Send Message</button>
+</form>
+
+<!-- Invisible iframe -->
+<iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+
+<p id="thankYouMsg" style="display:none; color:green; font-weight:600;">
+  Thank you! Your message has been submitted.
+</p>
+
 </div>
 
       <!-- Contact Details -->
