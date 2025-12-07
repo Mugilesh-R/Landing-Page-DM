@@ -668,30 +668,37 @@ loadBlogs();
     <div class="row g-4">
       <!-- Contact Form -->
       <div class="col-md-6">
-  <form action="https://formsubmit.co/brainwaystech.ai@gmail.com" method="POST">
-
-  <!-- formsubmit settings -->
-  <input type="hidden" name="_captcha" value="false">
-  <input type="hidden" name="_template" value="box">
-
+  <form id="contactForm"
+      action="https://docs.google.com/forms/d/1mIs-zt7hH5tYja_6VdR4WoqV8o9z-a67ksKEImfhxrQ/edit"
+      method="POST"
+      target="hidden_iframe"
+      onsubmit="submitted=true;"> 
+    
   <div class="mb-3">
     <label class="form-label">Name</label>
-    <input type="text" class="form-control" name="name" required>
+    <input name="entry.232600617" class="form-control" required>
   </div>
 
   <div class="mb-3">
     <label class="form-label">Email</label>
-    <input type="email" class="form-control" name="email" required>
+    <input type="email" name="entry.421013603" class="form-control" required>
   </div>
 
   <div class="mb-3">
     <label class="form-label">Message</label>
-    <textarea class="form-control" rows="5" name="message" required></textarea>
+    <textarea name="entry.976283220" class="form-control" rows="5" required></textarea>
   </div>
 
-  <button type="submit" class="btn btn-primary">Send Message</button>
-
+  <button class="btn btn-primary">Send Message</button>
 </form>
+
+<!-- Invisible iframe -->
+<iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+
+<p id="thankYouMsg" style="display:none; color:green; font-weight:600;">
+  Thank you! Your message has been submitted.
+</p>
+
 </div>
 
 
@@ -774,34 +781,15 @@ loadBlogs();
 
 
 <script>
-document.getElementById('contactForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
+  var submitted = false;
 
-    const form = e.target;
-    const formMessage = document.getElementById('formMessage');
-
-    formMessage.innerHTML = "Sending...";
-
-    const formData = new FormData(form);
-
-    // Replace with YOUR EMAIL
-    const endpoint = "https://formsubmit.co/brainwaystech.ai@gmail.com";
-
-    try {
-        await fetch(endpoint, {
-            method: "POST",
-            body: formData
-        });
-
-        formMessage.innerHTML = "Thank you! Your message has been sent.";
-        form.reset();
-    } 
-    catch (error) {
-        formMessage.innerHTML = "Something went wrong. Please try again.";
+  document.getElementById("hidden_iframe").onload = function () {
+    if (submitted) {
+      document.getElementById("contactForm").style.display = "none";
+      document.getElementById("thankYouMsg").style.display = "block";
     }
-});
+  };
 </script>
-
 
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
