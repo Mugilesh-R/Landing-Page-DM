@@ -1,8 +1,8 @@
 /* THEME COLORS */
 :root {
-    --primary-color: #FF0000;   /* Red */
-    --secondary-color: #FFD700; /* Yellow */
-    --text-color: #000000;      /* Black */
+    --primary-color: #FF0000;    /* Red */
+    --secondary-color: #FFD700;  /* Yellow */
+    --text-color: #000000;       /* Black */
     --background-color: #FFFFFF; /* White */
 }
 
@@ -52,7 +52,6 @@ body {
 .hero-section {
   height: 100vh;
   width: 100%;
-  background-image: url('assets/index-hero.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
