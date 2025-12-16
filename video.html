@@ -99,7 +99,7 @@
       <option value="Sustainabilty, ESG, CPR">Sustainabilty, ESG, CPR</option>
     </select>
   </div>
-  
+
   <div class="mb-3">
     <label class="form-label">Message</label>
     <textarea name="entry.976283220" class="form-control" rows="5" required></textarea>
@@ -192,6 +192,18 @@
     </div>
   </div>
 </footer>
+
+
+<script>
+  var submitted = false;
+
+  document.getElementById("hidden_iframe").onload = function () {
+    if (submitted) {
+      document.getElementById("contactForm").style.display = "none";
+      document.getElementById("thankYouMsg").style.display = "block";
+    }
+  };
+</script>
 
  <!-- WhatsApp Floating Button -->
 <a href="https://wa.me/917667924881" class="whatsapp-float" target="_blank">

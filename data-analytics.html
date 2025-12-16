@@ -80,6 +80,25 @@
     <label class="form-label">Mobile Number</label>
     <input type="number" name="entry.1926985828" class="form-control" required>
   </div>
+  
+  <div class="mb-3">
+    <label class="form-label">Service Interested In</label>
+    <select name="entry.1663716205" class="form-select" required>
+      <option value="">Select a Service</option>
+      <option value="Website Development">Website Development</option>
+      <option value="Mobile App Development">Mobile App Development</option>
+      <option value="Digital Marketing">Digital Marketing</option>
+      <option value="Video Editing">Video Editing</option>
+      <option value="ERP Solutions">ERP Solutions</option>
+      <option value="Cloud Solutions">Cloud Solutions</option>
+      <option value="Custom Software Solutions">Custom Software Solutions</option>
+      <option value="Game Development">Game Development</option>
+      <option value="Data Analytics ">Data Analytics</option>
+      <option value="AI Agents">AI Agents</option>
+      <option value="Business Branding Kit">Business Branding Kit</option>
+      <option value="Sustainabilty, ESG, CPR">Sustainabilty, ESG, CPR</option>
+    </select>
+  </div>
 
   <div class="mb-3">
     <label class="form-label">Message</label>
@@ -173,6 +192,18 @@
     </div>
   </div>
 </footer>
+
+<script>
+  var submitted = false;
+
+  document.getElementById("hidden_iframe").onload = function () {
+    if (submitted) {
+      document.getElementById("contactForm").style.display = "none";
+      document.getElementById("thankYouMsg").style.display = "block";
+    }
+  };
+</script>
+
 
  <!-- WhatsApp Floating Button -->
 <a href="https://wa.me/917667924881" class="whatsapp-float" target="_blank">
