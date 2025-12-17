@@ -17,41 +17,7 @@
 
   <!-- Custom CSS -->
   <link rel="stylesheet" href="style.css">
-  <script>
-async function loadBlogs() {
-    const res = await fetch('/api/getBlogs');
-    const data = await res.json();
-
-    const container = document.getElementById('blog-container');
-
-    if (!data.success || data.blogs.length === 0) {
-        container.innerHTML = "<p class='text-center text-muted'>No blogs found.</p>";
-        return;
-    }
-
-    let html = "";
-    data.blogs.slice(0, 3).forEach(blog => {
-        html += `
-            <div class="col-md-4">
-                <div class="blog-card shadow-sm p-3 h-100">
-                    <img src="${blog.thumbnail}" class="img-fluid rounded mb-3" alt="Blog Thumbnail">
-
-                    <h5 class="fw-bold">${blog.title}</h5>
-                    <p class="text-muted">${blog.excerpt.substring(0, 120)}...</p>
-
-                    <a href="blog-details.html?id=${blog.id}" class="btn btn-secondary btn-sm">
-                        Read More
-                    </a>
-                </div>
-            </div>
-        `;
-    });
-
-    container.innerHTML = html;
-}
-
-loadBlogs();
-</script>
+  
 
 </head>
 <body>
@@ -79,7 +45,7 @@ loadBlogs();
 
 <!-- HERO SECTION -->
 <section class="hero-section"
-style="background-image: url('assets/index-hero.jpg');">
+style="background-image: url('assets/banner.jpg');">
 
   <div class="hero-content">
     <h1 style="padding-top: 60px;">Empowering Your Digital Presence</h1>
